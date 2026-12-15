@@ -1,0 +1,91 @@
+Index
+ · HTML
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Me porto bonito · Una noche en Santurce</title>
+  <meta name="description" content="Experiencia narrativa interactiva inspirada en la canción Yo Me Porto Bonito.">
+  <link rel="icon" href="assets/sol.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=DM+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- HUD: progreso y reinicio -->
+  <header id="hud" hidden>
+    <span id="hud-escena"></span>
+    <span>Recuerdos <b id="hud-recuerdos">0</b>/9 <i class="barra"><i id="hud-barra"></i></i></span>
+    <button class="btn mini" id="btn-reiniciar">Reiniciar</button>
+  </header>
+ 
+  <main>
+    <!-- Pantalla 1: introducción -->
+    <section class="screen active" data-screen="intro">
+      <img class="sol" src="assets/sol.svg" alt="" width="130" height="130">
+      <p class="eyebrow">Una noche en Santurce</p>
+      <h1>Me porto<br>bonito</h1>
+      <p class="lead">Una historia interactiva inspirada en “Yo Me Porto Bonito”, de Bad Bunny y Chencho Corleone. Esta noche no escuchas la canción: la vives.</p>
+      <div class="acciones">
+        <button class="btn" id="btn-comenzar">Comenzar</button>
+        <button class="btn sec" id="btn-continuar" hidden>Continuar mi partida</button>
+      </div>
+    </section>
+ 
+    <!-- Pantalla 2: el personaje -->
+    <section class="screen" data-screen="personaje">
+      <article class="card">
+        <p class="eyebrow">Eres Beni</p>
+        <p>Tengo 27 años y sirvo mesas en Santurce. Dicen que soy “demasiado bueno”, como si fuera un defecto.</p>
+        <p>Llevo dos años con Luna. Esta noche hay fiesta en la playa y ella salió sin mirarme. No sé si quiere que me quede, que la siga o que por fin diga lo que siento.</p>
+        <p>Solo sé que hoy tengo que decidir qué clase de “bueno” soy.</p>
+        <button class="btn" id="btn-personaje">Entrar a la noche</button>
+      </article>
+    </section>
+ 
+    <!-- Pantalla 3: exploración (se rellena desde script.js) -->
+    <section class="screen" data-screen="explorar">
+      <h2 id="escena-titulo"></h2>
+      <p class="lead" id="escena-intro"></p>
+      <div class="stage" id="escena"><div id="objetos"></div></div>
+      <p id="pista" aria-live="polite"></p>
+      <div class="acciones">
+        <span id="estado-escena"></span>
+        <button class="btn" id="btn-decidir" disabled>Explora para decidir…</button>
+      </div>
+    </section>
+ 
+    <!-- Pantalla 5: desenlace -->
+    <section class="screen" data-screen="final">
+      <article class="card">
+        <p class="eyebrow" id="final-etiqueta">Final</p>
+        <h2 id="final-titulo"></h2>
+        <p id="final-texto"></p>
+        <blockquote id="final-reflexion"></blockquote>
+        <h3>Tus decisiones</h3>
+        <ul id="registro"></ul>
+        <p id="final-stats" class="eyebrow"></p>
+        <button class="btn" id="btn-final-reiniciar">Vivir la noche otra vez</button>
+      </article>
+    </section>
+  </main>
+ 
+  <!-- Panel de recuerdos -->
+  <dialog id="panel">
+    <p class="icono-grande" id="panel-icono"></p>
+    <h3 id="panel-titulo"></h3>
+    <p id="panel-texto"></p>
+    <button class="btn" id="panel-cerrar">Seguir</button>
+  </dialog>
+ 
+  <!-- Pantalla 4: decisiones -->
+  <dialog id="decision">
+    <p class="eyebrow">Hay que decidir</p>
+    <h3 id="dec-titulo"></h3>
+    <p id="dec-texto"></p>
+    <div id="dec-opciones"></div>
+  </dialog>
+ 
+  <script src="script.js"></script>
+</body>
+</html>
